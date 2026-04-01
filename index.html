@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Page ❤️</title>
+
+<style>
+body {
+    background: #ffe4e8;
+    font-family: Arial;
+    text-align: center;
+    padding-top: 100px;
+}
+
+h1 {
+    color: #d63384;
+    font-size: 2.5rem;
+}
+
+button {
+    padding: 15px 30px;
+    margin: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#yes {
+    background: green;
+    color: white;
+}
+
+#no {
+    background: red;
+    color: white;
+    position: relative;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔥 EDIT HERE ONLY -->
+<h1 id="question">Will you be my forever Friend? ❤️</h1>
+
+<button id="yes">Yes ❤️</button>
+<button id="no">No 😢</button>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const question = document.getElementById("question");
+
+/* 🔥 EDIT THESE MESSAGES */
+const messages = [
+    "Wrong answer! 🚫",
+    "Are you sure? 💔",
+    "Think again 😢",
+    "You know you want to! 😏",
+    "Last chance 🥺"
+];
+
+let count = 0;
+
+noBtn.addEventListener("click", () => {
+    if (count < messages.length) {
+        question.innerText = messages[count];
+        count++;
+    }
+
+    // move button randomly
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random()*300 + "px";
+    noBtn.style.top = Math.random()*300 + "px";
+});
+
+yesBtn.addEventListener("click", () => {
+    question.innerText = "I knew it 😍❤️";
+});
+</script>
+
+</body>
+</html>
